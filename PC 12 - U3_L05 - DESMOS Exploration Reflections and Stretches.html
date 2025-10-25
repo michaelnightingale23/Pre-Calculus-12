@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Function Transformations Discovery Lab</title>
+    <style>
+        body {
+            font-family: 'Calibri', 'Arial', sans-serif;
+            max-width: 8.5in;
+            margin: 0 auto;
+            padding: 0.75in;
+            line-height: 1.6;
+            background: #f8f9fa;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        h3 {
+            color: #34495e;
+            margin-top: 20px;
+        }
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 14px;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .instruction-box {
+            background: #ecf0f1;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .question {
+            margin: 15px 0;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #34495e;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background: #3498db;
+            color: white;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        input[type="text"] {
+            border: 2px solid #ddd;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 14px;
+            min-width: 60px;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        input[type="text"].correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        input[type="text"].incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+        select {
+            border: 2px solid #ddd;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 14px;
+            min-width: 150px;
+        }
+        select.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        select.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+        .radio-group {
+            margin: 10px 0;
+        }
+        .radio-group label {
+            margin-right: 20px;
+            cursor: pointer;
+        }
+        .radio-group input[type="radio"] {
+            margin-right: 5px;
+            cursor: pointer;
+        }
+        .check-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        .check-btn:hover {
+            background: #2980b9;
+        }
+        .feedback {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+        }
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .hidden {
+            display: none;
+        }
+        ul {
+            line-height: 2;
+        }
+        textarea {
+            width: 100%;
+            min-height: 60px;
+            border: 2px solid #ddd;
+            border-radius: 3px;
+            padding: 10px;
+            font-family: 'Calibri', 'Arial', sans-serif;
+            font-size: 14px;
+        }
+        .notebook-entry {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .key-insight {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        @media print {
+            body {
+                padding: 0.5in;
+                background: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Function Transformations Discovery Lab<br><small>An Interactive Desmos Exploration</small></h1>
+    
+    <div class="header-info">
+        <div><strong>Name:</strong> <input type="text" style="min-width: 250px;" id="student-name"></div>
+        <div><strong>Date:</strong> <input type="text" style="min-width: 150px;" id="student-date"></div>
+    </div>
+    
+    <div class="instruction-box">
+        <strong>Instructions:</strong> Open Desmos Graphing Calculator (desmos.com/calculator) and work through each section. Answer the questions and click "Check Answer" to see if you're correct!
+    </div>
+
+    <h2>Part 1: Reflections in Exponential and Logarithmic Functions</h2>
+
+    <h3>Investigation 1A: Reflections in Exponentials (Part 1)</h3>
+
+    <div class="question">
+        <p><strong>1.</strong> In Desmos, graph <code>y = 2<sup>x</sup></code> and <code>y = 2<sup>−x</sup></code>. What do you notice about the relationship between <code>y = 2<sup>x</sup></code> and <code>y = 2<sup>−x</sup></code>?</p>
+        <div class="radio-group">
+            <strong>They are reflections:</strong><br>
+            <label><input type="radio" name="q1" value="vertical"> Vertical</label>
+            <label><input type="radio" name="q1" value="horizontal"> Horizontal</label>
+        </div>
+        <button class="check-btn" onclick="checkQ1()">Check Answer</button>
+        <div id="feedback1" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>2.</strong> Now graph <code>y = (1/2)<sup>x</sup></code> (you can enter as <code>y = (0.5)<sup>x</sup></code>). Do <code>y = (1/2)<sup>x</sup></code> and <code>y = 2<sup>−x</sup></code> overlap perfectly?</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q2" value="no"> No</label>
+            <label><input type="radio" name="q2" value="yes"> Yes</label>
+        </div>
+        <button class="check-btn" onclick="checkQ2()">Check Answer</button>
+        <div id="feedback2" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>3.</strong> Complete this pattern:</p>
+        <ul>
+            <li><code>y = 2<sup>−x</sup></code> is the same as <code>y = (</code><input type="text" id="q3a1" style="width: 40px;"><code>/</code><input type="text" id="q3a2" style="width: 40px;"><code>)<sup>x</sup></code></li>
+            <li><code>y = 3<sup>−x</sup></code> is the same as <code>y = (</code><input type="text" id="q3b1" style="width: 40px;"><code>/</code><input type="text" id="q3b2" style="width: 40px;"><code>)<sup>x</sup></code></li>
+            <li><code>y = 5<sup>−x</sup></code> is the same as <code>y = (</code><input type="text" id="q3c1" style="width: 40px;"><code>/</code><input type="text" id="q3c2" style="width: 40px;"><code>)<sup>x</sup></code></li>
+        </ul>
+        <button class="check-btn" onclick="checkQ3()">Check Answer</button>
+        <div id="feedback3" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>4. Discovery Statement:</strong> When you reflect an exponential function <code>y = m<sup>x</sup></code> horizontally over the y-axis, it's equivalent to changing the base to <code>y = (</code><input type="text" id="q4a" style="width: 40px;"><code>/</code><input type="text" id="q4b" style="width: 40px;"><code>)<sup>x</sup></code></p>
+        <button class="check-btn" onclick="checkQ4()">Check Answer</button>
+        <div id="feedback4" class="feedback hidden"></div>
+    </div>
+
+    <div class="notebook-entry">
+        <strong>📓 NOTEBOOK ENTRY 1A:</strong> In your notebook, use exponent rules to prove that <code>m<sup>−x</sup> = (1/m)<sup>x</sup></code>.
+        <br><sup></sup></code></code>
+        <br>Draw and label the graphs of <code>y = 2<sup>x</sup></code>, <code>y = 2<sup>−x</sup></code>, and <code>y = (1/2)<sup>x</sup></code> to show that the last two are identical.
+    </div>
+
+    <h3>Investigation 1B: Reflections in Logarithms (Part 1)</h3>
+
+    <div class="question">
+        <p><strong>5.</strong> In Desmos, graph <code>y = log₂(x)</code> and <code>y = −log₂(x)</code>. What do you notice about these two graphs?</p>
+        <div class="radio-group">
+            <strong>They are reflections:</strong><br>
+            <label><input type="radio" name="q5" value="horizontal"> Horizontal</label>
+            <label><input type="radio" name="q5" value="vertical"> Vertical</label>
+        </div>
+        <button class="check-btn" onclick="checkQ5()">Check Answer</button>
+        <div id="feedback5" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>6.</strong> Now graph <code>y = log₀.₅(x)</code>. Do <code>y = log₀.₅(x)</code> and <code>y = −log₂(x)</code> overlap perfectly?</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q6" value="no"> No</label>
+            <label><input type="radio" name="q6" value="yes"> Yes</label>
+        </div>
+        <button class="check-btn" onclick="checkQ6()">Check Answer</button>
+        <div id="feedback6" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>7.</strong> Complete this pattern:</p>
+        <ul>
+            <li><code>y = −log<sub>2</sub>(x)</code> is the same as <code>y = log<input type="text" id="q7a" style="width: 60px;"><span class="fill-blank"></span></sub>(x)</code></li>
+            <li><code>y = −log<sub>3</sub>(x)</code> is the same as <code>y = log<input type="text" id="q7b" style="width: 60px;"><span class="fill-blank"></span></sub>(x)</code></li>
+            <li><code>y = −log<sub>5</sub>(x)</code> is the same as <code>y = log<input type="text" id="q7c" style="width: 60px;"><span class="fill-blank"></span></sub>(x)</code></li>
+        </ul>
+        <button class="check-btn" onclick="checkQ7()">Check Answer</button>
+        <div id="feedback7" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>8. Discovery Statement:</strong> When you reflect a logarithmic function <code>y = log<sub>m</sub>(x)</code> vertically over the x-axis, it's equivalent to changing the base to <code>y = log<sub></code><input type="text" id="q8a" style="width: 80px;"><code></sub>(x)</code></p>
+        <button class="check-btn" onclick="checkQ8()">Check Answer</button>
+        <div id="feedback8" class="feedback hidden"></div>
+    </div>
+
+    <div class="notebook-entry">
+        <strong>📓 NOTEBOOK ENTRY 1B:</strong> In your notebook, use the change of base formula to prove that <code>log<sub>1/m</sub>(x) = −log<sub>m</sub>(x)</code>. 
+        <br><br>Hint: Convert <code>log<sub>1/m</sub>(x)</code> to base <code>m</code> using the change of base formula: <code>log<sub>1/m</sub>(x) = log<sub>m</sub>(x) / log<sub>m</sub>(1/m)</code>. What does <code>log<sub>m</sub>(1/m)</code> equal?
+        <br>
+    </div>
+
+    <h3>Investigation 1C: When Base Changes Don't Work</h3>
+
+    <div class="question">
+        <p><strong>9.</strong> Now graph <code>y = 2<sup>x</sup></code> and <code>y = −2<sup>x</sup></code>. What type of reflection is this?</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q9" value="horizontal"> Horizontal</label>
+            <label><input type="radio" name="q9" value="vertical"> Vertical</label>
+        </div>
+        <button class="check-btn" onclick="checkQ9()">Check Answer</button>
+        <div id="feedback9" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>10.</strong> Can you rewrite <code>y = −2<sup>x</sup></code> with a different base (like we did with <code>2<sup>−x</sup></code>)?</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q10" value="yes"> Yes, it equals a different base</label>
+            <label><input type="radio" name="q10" value="no"> No, the negative stays outside</label>
+        </div>
+        <button class="check-btn" onclick="checkQ10()">Check Answer</button>
+        <div id="feedback10" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>11.</strong> If we tried <code>y = log₂(−x)</code>, what type of reflection would it be?</p>
+        <div class="radio-group">
+            <strong>It would be a reflection:</strong><br>
+            <label><input type="radio" name="q11" value="horizontal"> Horizontal</label>
+            <label><input type="radio" name="q11" value="vertical"> Vertical</label>
+        </div>
+        <button class="check-btn" onclick="checkQ11()">Check Answer</button>
+        <div id="feedback11" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>12.</strong> Try to graph <code>y = log₂(−x)</code> in Desmos. What happens?</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q12" value="nothing"> Nothing appears (no graph on right side)</label>
+            <label><input type="radio" name="q12" value="left"> A graph appears on the left side (x < 0)</label>
+            <label><input type="radio" name="q12" value="both"> Graphs appear on both sides</label>
+        </div>
+        <button class="check-btn" onclick="checkQ12()">Check Answer</button>
+        <div id="feedback12" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>13.</strong> Why does <code>log₂(−x)</code> only appear for negative x-values?</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q13" value="domain"> Logarithms need positive inputs; −x is positive only when x is negative</label>
+            <label><input type="radio" name="q13" value="base"> The base doesn't allow it</label>
+            <label><input type="radio" name="q13" value="undefined"> It's completely undefined</label>
+        </div>
+        <button class="check-btn" onclick="checkQ13()">Check Answer</button>
+        <div id="feedback13" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>14.</strong> Can you rewrite <code>y = log₂(−x)</code> with a different base (like we did with <code>−log₂(x)</code>)?</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q14" value="yes"> Yes, it equals a different base</label>
+            <label><input type="radio" name="q14" value="no"> No, you cannot use a base change to fix this</label>
+        </div>
+        <button class="check-btn" onclick="checkQ14()">Check Answer</button>
+        <div id="feedback14" class="feedback hidden"></div>
+    </div>
+
+    <div class="notebook-entry">
+        <strong>📓 NOTEBOOK ENTRY 1C:</strong> Complete the comparison table below by selecting the correct options. Then copy the completed table into your notebook.
+        <br><br>
+        <table style="width: 100%; border-collapse: collapse; margin: 10px 0;">
+            <tr>
+                <th style="border: 1px solid #333; padding: 5px;">Function</th>
+                <th style="border: 1px solid #333; padding: 5px;">Horizontal Reflection</th>
+                <th style="border: 1px solid #333; padding: 5px;">Vertical Reflection</th>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #333; padding: 5px;">Exponential</td>
+                <td style="border: 1px solid #333; padding: 5px;">
+                    m<sup>−x</sup> = 
+                    <select id="notebook1c-exp-h">
+                        <option value="">Select...</option>
+                        <option value="correct">(1/m)^x</option>
+                        <option value="wrong1">No base change possible</option>
+                        <option value="wrong2">Cannot be rewritten</option>
+                    </select>
+                </td>
+                <td style="border: 1px solid #333; padding: 5px;">
+                    −m<sup>x</sup> = 
+                    <select id="notebook1c-exp-v">
+                        <option value="">Select...</option>
+                        <option value="wrong1">(1/m)^x</option>
+                        <option value="correct">No base change possible</option>
+                        <option value="wrong2">−(1/m)^x</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #333; padding: 5px;">Logarithmic</td>
+                <td style="border: 1px solid #333; padding: 5px;">
+                    log<sub>m</sub>(−x) = 
+                    <select id="notebook1c-log-h">
+                        <option value="">Select...</option>
+                        <option value="wrong1">log<sub>1/m</sub>(x)</option>
+                        <option value="correct">No base change possible</option>
+                        <option value="wrong2">−log<sub>m</sub>(x)</option>
+                    </select>
+                </td>
+                <td style="border: 1px solid #333; padding: 5px;">
+                    −log<sub>m</sub>(x) = 
+                    <select id="notebook1c-log-v">
+                        <option value="">Select...</option>
+                        <option value="wrong1">log<sub>m</sub>(−x)</option>
+                        <option value="correct">log<sub>1/m</sub>(x)</option>
+                        <option value="wrong2">Cannot be rewritten</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+        <button class="check-btn" onclick="checkNotebook1C()">Check Table</button>
+        <div id="feedback-notebook1c" class="feedback hidden"></div>
+        
+        <br><br><strong>Answer this question in your notebook:</strong> Explain why log<sub>m</sub>(−x) can only have negative x-values.
+    </div>
+
+    <h3>Investigation 1D: Connecting the Patterns</h3>
+
+    <div class="question">
+        <p><strong>15.</strong> Graph <code>y = 2<sup>x</sup></code>, <code>y = log₂(x)</code>, and <code>y = x</code> together. What is the relationship between the exponential and logarithmic functions?</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q15" value="inverse"> They are inverse functions (reflected across y=x)</label><br>
+            <label><input type="radio" name="q15" value="parallel"> They are parallel functions</label><br>
+            <label><input type="radio" name="q15" value="perpendicular"> They are perpendicular functions</label>
+        </div>
+        <button class="check-btn" onclick="checkQ15()">Check Answer</button>
+        <div id="feedback15" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>16.</strong> When you reflect a point across the line <code>y = x</code>, what happens to its coordinates?</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q16" value="swap"> The x and y coordinates swap: (a,b) becomes (b,a)</label><br>
+            <label><input type="radio" name="q16" value="negate"> Both coordinates become negative: (a,b) becomes (−a,−b)</label><br>
+            <label><input type="radio" name="q16" value="stay"> The coordinates stay the same</label>
+        </div>
+        <button class="check-btn" onclick="checkQ16()">Check Answer</button>
+        <div id="feedback16" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>17.</strong> Based on your table from Notebook Entry 1C:</p>
+        <ul style="margin: 10px 0;">
+            <li>For exponentials: <u>Horizontal</u> reflections allow base changes</li>
+            <li>For logarithms: <u>Vertical</u> reflections allow base changes</li>
+        </ul>
+        <p>Why are these "swapped"?</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q17" value="inverse"> Because they are inverse functions; reflecting across y=x swaps horizontal and vertical transformations</label><br>
+            <label><input type="radio" name="q17" value="different"> Because they are completely different types of functions</label><br>
+            <label><input type="radio" name="q17" value="coincidence"> It's just a coincidence</label>
+        </div>
+        <button class="check-btn" onclick="checkQ17()">Check Answer</button>
+        <div id="feedback17" class="feedback hidden"></div>
+    </div>
+
+    <div class="notebook-entry">
+        <strong>📓 NOTEBOOK ENTRY 1D:</strong> In your notebook, sketch <code>y = 2<sup>x</sup></code>, <code>y = log₂(x)</code>, and <code>y = x</code> on the same graph. Label which function is which. 
+        <br><br>Write a brief explanation of why horizontal reflections work for exponentials but vertical reflections work for logarithms when changing the base to its reciprocal.
+    </div>
+
+    <h2>Part 2: Vertical Stretches and Compressions</h2>
+
+    <h3>Investigation 2A: Vertical Stretches Across Function Types</h3>
+
+    <div class="question">
+        <p><strong>18.</strong> For each function below, graph the original and the version multiplied by 3. Select what happened:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Function</th>
+                    <th>Original</th>
+                    <th>Multiplied by 3</th>
+                    <th>What happened?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Linear</td>
+                    <td><code>y = x</code></td>
+                    <td><code>y = 3x</code></td>
+                    <td>
+                        <select id="q16a">
+                            <option value="">Select...</option>
+                            <option value="vertical-stretch">Vertical stretch by 3</option>
+                            <option value="horizontal-stretch">Horizontal stretch by 3</option>
+                            <option value="shift-up">Shift up by 3</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Absolute Value</td>
+                    <td><code>y = |x|</code></td>
+                    <td><code>y = 3|x|</code></td>
+                    <td>
+                        <select id="q16b">
+                            <option value="">Select...</option>
+                            <option value="vertical-stretch">Vertical stretch by 3</option>
+                            <option value="horizontal-stretch">Horizontal stretch by 3</option>
+                            <option value="shift-up">Shift up by 3</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Quadratic</td>
+                    <td><code>y = x<sup>2</sup></code></td>
+                    <td><code>y = 3x<sup>2</sup></code></td>
+                    <td>
+                        <select id="q16c">
+                            <option value="">Select...</option>
+                            <option value="vertical-stretch">Vertical stretch by 3</option>
+                            <option value="horizontal-stretch">Horizontal stretch by 3</option>
+                            <option value="shift-up">Shift up by 3</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Exponential</td>
+                    <td><code>y = 2<sup>x</sup></code></td>
+                    <td><code>y = 3·2<sup>x</sup></code></td>
+                    <td>
+                        <select id="q16d">
+                            <option value="">Select...</option>
+                            <option value="vertical-stretch">Vertical stretch by 3</option>
+                            <option value="horizontal-stretch">Horizontal stretch by 3</option>
+                            <option value="base-change">Base change</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Logarithmic</td>
+                    <td><code>y = log₂(x)</code></td>
+                    <td><code>y = 3·log₂(x)</code></td>
+                    <td>
+                        <select id="q16e">
+                            <option value="">Select...</option>
+                            <option value="vertical-stretch">Vertical stretch by 3</option>
+                            <option value="horizontal-stretch">Horizontal stretch by 3</option>
+                            <option value="base-change">Base change</option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <button class="check-btn" onclick="checkQ16()">Check Answer</button>
+        <div id="feedback16" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>17. Discovery Statement:</strong> Vertical stretches by a factor of <code>a</code> (written as <code>y = a·f(x)</code>) work:</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q17" value="same"> the same</label>
+            <label><input type="radio" name="q17" value="differently"> differently</label>
+            <span>across all function types.</span>
+        </div>
+        <button class="check-btn" onclick="checkQ17()">Check Answer</button>
+        <div id="feedback17" class="feedback hidden"></div>
+    </div>
+
+    <div class="notebook-entry">
+        <strong>📓 NOTEBOOK ENTRY 2A:</strong> In your notebook, explain why <code>a·f(x)</code> multiplies all y-values by <code>a</code> regardless of the function type. 
+        <br><br>Pick two different function types and show algebraically:
+        <ul style="margin: 10px 0;">
+            <li>For <code>f(x) = x²</code>, show that when x = 3, the y-value changes from ___ to ___ when multiplied by 3</li>
+            <li>For <code>f(x) = 2<sup>x</sup></code>, show that when x = 2, the y-value changes from ___ to ___ when multiplied by 3</li>
+        </ul>
+        Conclude: Why does this pattern work for ALL functions?
+    </div>
+
+    <h2>Part 3: Horizontal Stretches and Compressions</h2>
+
+    <h3>Investigation 3A: Linear Functions</h3>
+
+    <div class="question">
+        <p><strong>18.</strong> Graph <code>y = x</code> and <code>y = 2x</code>. Simplify: When <code>f(x) = x</code>, then <code>f(2x) = </code><input type="text" id="q18a" style="width: 50px;"><code>x</code></p>
+        <p>So replacing <code>x</code> with <code>2x</code> caused a:</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q18" value="horizontal"> horizontal</label>
+            <label><input type="radio" name="q18" value="vertical"> vertical</label>
+            <span>stretch by factor <input type="text" id="q18b" style="width: 40px;"></span>
+        </div>
+        <button class="check-btn" onclick="checkQ18()">Check Answer</button>
+        <div id="feedback18" class="feedback hidden"></div>
+    </div>
+
+    <h3>Investigation 3B: Absolute Value Functions</h3>
+
+    <div class="question">
+        <p><strong>19.</strong> Graph <code>y = |x|</code> and <code>y = |2x|</code>. Simplify: <code>y = |2x| = </code><input type="text" id="q19a" style="width: 40px;"><code>·|x|</code></p>
+        <p>So <code>y = |2x|</code> is actually a:</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q19" value="horizontal"> horizontal</label>
+            <label><input type="radio" name="q19" value="vertical"> vertical</label>
+            <span>stretch by factor <input type="text" id="q19b" style="width: 40px;"></span>
+        </div>
+        <button class="check-btn" onclick="checkQ19()">Check Answer</button>
+        <div id="feedback19" class="feedback hidden"></div>
+    </div>
+
+    <h3>Investigation 3C: Quadratic Functions</h3>
+
+    <div class="question">
+        <p><strong>20.</strong> Graph <code>y = x<sup>2</sup></code> and <code>y = (2x)<sup>2</sup></code>. Simplify: <code>y = (2x)<sup>2</sup> = </code><input type="text" id="q20a" style="width: 40px;"><code>·x<sup>2</sup></code></p>
+        <p>So <code>y = (2x)<sup>2</sup></code> is actually a:</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q20" value="horizontal"> horizontal</label>
+            <label><input type="radio" name="q20" value="vertical"> vertical</label>
+            <span>stretch by factor <input type="text" id="q20b" style="width: 40px;"></span>
+        </div>
+        <button class="check-btn" onclick="checkQ20()">Check Answer</button>
+        <div id="feedback20" class="feedback hidden"></div>
+    </div>
+
+    <div class="notebook-entry">
+        <strong>📓 NOTEBOOK ENTRY 3A-C:</strong> In your notebook, create a table with columns: Function | f(x) | f(2x) | Simplified Form | Result
+        <br><br>Fill in rows for:
+        <ul style="margin: 10px 0;">
+            <li><strong>Linear:</strong> Show that f(2x) where f(x) = x simplifies to 2x (vertical stretch by 2)</li>
+            <li><strong>Absolute Value:</strong> Show that |2x| = 2|x| (vertical stretch by 2)</li>
+            <li><strong>Quadratic:</strong> Show that (2x)² = 4x² (vertical stretch by 4, NOT 2!)</li>
+        </ul>
+        For quadratic, explain WHY the stretch factor is b² instead of just b.
+    </div>
+
+    <h3>Investigation 3D: Exponential Functions</h3>
+
+    <div class="question">
+        <p><strong>21.</strong> Graph <code>y = 2<sup>x</sup></code> and <code>y = 2<sup>3x</sup></code>. Use exponent rules to simplify: 
+        <div style="margin-left: 20px;"><code>y = 2<sup>3x</sup> = (2<sup>3</sup>)<sup>x</sup> = </code><input type="text" id="q21a" style="width: 40px;"><code><sup>x</sup></code></div>
+        </p>
+        <button class="check-btn" onclick="checkQ21()">Check Answer</button>
+        <div id="feedback21" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>22.</strong> Now graph <code>y = 8<sup>x</sup></code>. Does it match <code>y = 2<sup>3x</sup></code>?</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q22" value="yes"> Yes</label>
+            <label><input type="radio" name="q22" value="no"> No</label>
+        </div>
+        <button class="check-btn" onclick="checkQ22()">Check Answer</button>
+        <div id="feedback22" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>23.</strong> So <code>y = 2<sup>3x</sup></code> is NOT a vertical stretch! Instead, it changed the <input type="text" id="q23a" style="width: 80px;"> from 2 to <input type="text" id="q23b" style="width: 40px;">.</p>
+        <button class="check-btn" onclick="checkQ23()">Check Answer</button>
+        <div id="feedback23" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>24. Discovery Statement:</strong> For exponential functions, replacing <code>x</code> with <code>bx</code> changes the base to <code>m<sup></code><input type="text" id="q24a" style="width: 40px;"><code></sup></code></p>
+        <button class="check-btn" onclick="checkQ24()">Check Answer</button>
+        <div id="feedback24" class="feedback hidden"></div>
+    </div>
+
+    <div class="notebook-entry">
+        <strong>📓 NOTEBOOK ENTRY 3D:</strong> In your notebook, show the complete algebraic proof:
+        <br><br><code>2<sup>3x</sup> = (2³)<sup>x</sup> = 8<sup>x</sup></code>
+        <br><br>Explain which exponent rule you used: (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup> OR a<sup>mn</sup> = (a<sup>m</sup>)<sup>n</sup>
+        <br><br>Then generalize: For any exponential function <code>m<sup>bx</sup></code>, show that it equals <code>(m<sup>b</sup>)<sup>x</sup></code>.
+        <br><br>Draw graphs of <code>y = 2<sup>x</sup></code>, <code>y = 2<sup>3x</sup></code>, and <code>y = 8<sup>x</sup></code>, labeling key points to show the last two are identical.
+    </div>
+
+    <h3>Investigation 3E: Logarithmic Functions</h3>
+
+    <div class="question">
+        <p><strong>25.</strong> Graph <code>y = log₂(x)</code> and <code>y = log₂(3x)</code>. Use logarithm properties to simplify:</p>
+        <p><code>y = log<sub>2</sub>(3x) = log<sub>2</sub>(3) + log<sub>2</sub>(x)</code></p>
+        <p style="color: #666; font-style: italic;">This is just for observation - no answer needed here.</p>
+    </div>
+
+    <div class="question">
+        <p><strong>26.</strong> Calculate <code>log₂(3)</code> in Desmos (type <code>log₂(3)</code>) ≈ <input type="text" id="q26a" style="width: 60px;"> (round to 2 decimal places)</p>
+        <button class="check-btn" onclick="checkQ26()">Check Answer</button>
+        <div id="feedback26" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>27.</strong> So <code>y = log₂(3x)</code> is equivalent to <code>y = log₂(x) + </code><input type="text" id="q27a" style="width: 60px;">, which is a:</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q27" value="horizontal"> horizontal</label>
+            <label><input type="radio" name="q27" value="vertical"> vertical</label>
+            <span>shift.</span>
+        </div>
+        <button class="check-btn" onclick="checkQ27()">Check Answer</button>
+        <div id="feedback27" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>28.</strong> Verify by graphing both <code>y = log₂(3x)</code> and <code>y = log₂(x) + log₂(3)</code>. Do they overlap?</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q28" value="yes"> Yes</label>
+            <label><input type="radio" name="q28" value="no"> No</label>
+        </div>
+        <button class="check-btn" onclick="checkQ28()">Check Answer</button>
+        <div id="feedback28" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>29. Discovery Statement:</strong> For logarithmic functions, replacing <code>x</code> with <code>bx</code> causes a vertical <input type="text" id="q29a" style="width: 80px;"> by the amount <code>log<sub>m</sub>(b)</code>.</p>
+        <button class="check-btn" onclick="checkQ29()">Check Answer</button>
+        <div id="feedback29" class="feedback hidden"></div>
+    </div>
+
+    <div class="notebook-entry">
+        <strong>📓 NOTEBOOK ENTRY 3E:</strong> In your notebook, show the complete algebraic work using logarithm properties:
+        <br><br><code>log₂(3x) = log₂(3) + log₂(x)</code> (using the product rule: log(ab) = log(a) + log(b))
+        <br><br>Calculate log₂(3) ≈ 1.58, so: <code>log₂(3x) = log₂(x) + 1.58</code>
+        <br><br>Explain why adding a constant creates a VERTICAL SHIFT, not a stretch or base change.
+        <br><br>Draw graphs of <code>y = log₂(x)</code> and <code>y = log₂(3x)</code>, labeling key points and showing the vertical distance between corresponding points is always 1.58.
+    </div>
+
+    <h2>Part 4: Summary and Synthesis</h2>
+
+    <h3>Investigation 4A: The Big Picture</h3>
+
+    <div class="question">
+        <p><strong>30.</strong> Fill in the table based on your discoveries:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Function Type</th>
+                    <th>Horizontal "Stretch" f(bx) Actually Causes...</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Linear <code>f(x) = x</code></td>
+                    <td>
+                        <select id="q30a">
+                            <option value="">Select...</option>
+                            <option value="vertical-b">Vertical stretch by b</option>
+                            <option value="vertical-b2">Vertical stretch by b²</option>
+                            <option value="base-mb">Base change to m^b</option>
+                            <option value="shift-logb">Vertical shift by log_m(b)</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Absolute Value <code>f(x) = |x|</code></td>
+                    <td>
+                        <select id="q30b">
+                            <option value="">Select...</option>
+                            <option value="vertical-b">Vertical stretch by |b|</option>
+                            <option value="vertical-b2">Vertical stretch by b²</option>
+                            <option value="base-mb">Base change to m^b</option>
+                            <option value="shift-logb">Vertical shift by log_m(b)</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Quadratic <code>f(x) = x<sup>2</sup></code></td>
+                    <td>
+                        <select id="q30c">
+                            <option value="">Select...</option>
+                            <option value="vertical-b">Vertical stretch by b</option>
+                            <option value="vertical-b2">Vertical stretch by b²</option>
+                            <option value="base-mb">Base change to m^b</option>
+                            <option value="shift-logb">Vertical shift by log_m(b)</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Exponential <code>f(x) = m<sup>x</sup></code></td>
+                    <td>
+                        <select id="q30d">
+                            <option value="">Select...</option>
+                            <option value="vertical-b">Vertical stretch by b</option>
+                            <option value="vertical-b2">Vertical stretch by b²</option>
+                            <option value="base-mb">Base change to m^b</option>
+                            <option value="shift-logb">Vertical shift by log_m(b)</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Logarithmic <code>f(x) = log<sub>m</sub>(x)</code></td>
+                    <td>
+                        <select id="q30e">
+                            <option value="">Select...</option>
+                            <option value="vertical-b">Vertical stretch by b</option>
+                            <option value="vertical-b2">Vertical stretch by b²</option>
+                            <option value="base-mb">Base change to m^b</option>
+                            <option value="shift-logb">Vertical shift by log_m(b)</option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <button class="check-btn" onclick="checkQ30()">Check Answer</button>
+        <div id="feedback30" class="feedback hidden"></div>
+    </div>
+
+    <h3>Investigation 4B: Why Are They Different?</h3>
+
+    <div class="question">
+        <p><strong>31.</strong> Which transformations are UNIVERSAL (work the same across all functions)?</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q31" value="vertical"> Vertical stretches</label>
+            <label><input type="radio" name="q31" value="horizontal"> Horizontal stretches</label>
+        </div>
+        <button class="check-btn" onclick="checkQ31()">Check Answer</button>
+        <div id="feedback31" class="feedback hidden"></div>
+    </div>
+
+    <div class="question">
+        <p><strong>32.</strong> Which transformations are SPECIALIZED (work differently for different function types)?</p>
+        <div class="radio-group">
+            <label><input type="radio" name="q32" value="vertical"> Vertical stretches</label>
+            <label><input type="radio" name="q32" value="horizontal"> Horizontal stretches</label>
+        </div>
+        <button class="check-btn" onclick="checkQ32()">Check Answer</button>
+        <div id="feedback32" class="feedback hidden"></div>
+    </div>
+
+    <div class="notebook-entry">
+        <strong>📓 NOTEBOOK ENTRY 4:</strong> In your notebook, create a comprehensive summary of ALL the transformation patterns you discovered. Include:
+        <ul style="margin: 10px 0;">
+            <li>A table showing what <code>f(bx)</code> does for each function type (linear, absolute value, quadratic, exponential, logarithmic)</li>
+            <li>An explanation of why vertical transformations are universal but horizontal transformations are specialized</li>
+            <li>The relationship between exponential and logarithmic transformations (how their inverse relationship affects transformations)</li>
+        </ul>
+        This will be your study guide for the test!
+    </div>
+
+    <h2>Final Reflection</h2>
+
+    <div class="question">
+        <p><strong>33.</strong> What surprised you most during this exploration?</p>
+        <textarea id="q33-answer" placeholder="Share your thoughts..."></textarea>
+    </div>
+
+    <div class="question">
+        <p><strong>34.</strong> How does understanding the algebraic structure of each function help you predict how it will transform?</p>
+        <textarea id="q34-answer" placeholder="Explain your understanding..."></textarea>
+    </div>
+
+    <div style="margin-top: 40px; padding: 20px; background: white; border-radius: 5px; text-align: center;">
+        <p style="font-size: 18px; font-weight: bold;">Great work completing this exploration! 🎉</p>
+        <p>Make sure to discuss your findings with your teacher.</p>
+    </div>
+
+    <script>
+        // Helper function to normalize answers
+        function normalize(str) {
+            return str.toLowerCase().trim();
+        }
+
+        // Question 1
+        function checkQ1() {
+            const selected = document.querySelector('input[name="q1"]:checked');
+            const feedback = document.getElementById('feedback1');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'horizontal') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! They are horizontal reflections over the y-axis.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Not quite. Look at how the graph flips left to right.';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 2
+        function checkQ2() {
+            const selected = document.querySelector('input[name="q2"]:checked');
+            const feedback = document.getElementById('feedback2');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'yes') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! They are the same graph.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Look more carefully - do the graphs overlap?';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 3
+        function checkQ3() {
+            const q3a1 = normalize(document.getElementById('q3a1').value);
+            const q3a2 = normalize(document.getElementById('q3a2').value);
+            const q3b1 = normalize(document.getElementById('q3b1').value);
+            const q3b2 = normalize(document.getElementById('q3b2').value);
+            const q3c1 = normalize(document.getElementById('q3c1').value);
+            const q3c2 = normalize(document.getElementById('q3c2').value);
+            const feedback = document.getElementById('feedback3');
+            
+            const correct = (q3a1 === '1' && q3a2 === '2') &&
+                          (q3b1 === '1' && q3b2 === '3') &&
+                          (q3c1 === '1' && q3c2 === '5');
+            
+            if (correct) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Excellent! You found the pattern.';
+                document.getElementById('q3a1').className = 'correct';
+                document.getElementById('q3a2').className = 'correct';
+                document.getElementById('q3b1').className = 'correct';
+                document.getElementById('q3b2').className = 'correct';
+                document.getElementById('q3c1').className = 'correct';
+                document.getElementById('q3c2').className = 'correct';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Not quite. Hint: What is the reciprocal of 2? Of 3? Of 5?';
+                document.getElementById('q3a1').className = (q3a1 === '1') ? 'correct' : 'incorrect';
+                document.getElementById('q3a2').className = (q3a2 === '2') ? 'correct' : 'incorrect';
+                document.getElementById('q3b1').className = (q3b1 === '1') ? 'correct' : 'incorrect';
+                document.getElementById('q3b2').className = (q3b2 === '3') ? 'correct' : 'incorrect';
+                document.getElementById('q3c1').className = (q3c1 === '1') ? 'correct' : 'incorrect';
+                document.getElementById('q3c2').className = (q3c2 === '5') ? 'correct' : 'incorrect';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 4
+        function checkQ4() {
+            const q4a = normalize(document.getElementById('q4a').value);
+            const q4b = normalize(document.getElementById('q4b').value);
+            const feedback = document.getElementById('feedback4');
+            
+            if (q4a === '1' && q4b === 'm') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Perfect! Horizontal reflection changes the base to 1/m.';
+                document.getElementById('q4a').className = 'correct';
+                document.getElementById('q4b').className = 'correct';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Look at your pattern from question 3. What goes in place of m?';
+                document.getElementById('q4a').className = (q4a === '1') ? 'correct' : 'incorrect';
+                document.getElementById('q4b').className = (q4b === 'm') ? 'correct' : 'incorrect';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 5
+        function checkQ5() {
+            const selected = document.querySelector('input[name="q5"]:checked');
+            const feedback = document.getElementById('feedback5');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'vertical') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! They are vertical reflections over the x-axis.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Not quite. Look at how the graph flips up and down.';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 6
+        function checkQ6() {
+            const selected = document.querySelector('input[name="q6"]:checked');
+            const feedback = document.getElementById('feedback6');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'yes') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! They are the same graph.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Graph both carefully - do they overlap?';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 7
+        function checkQ7() {
+            const q7a = normalize(document.getElementById('q7a').value);
+            const q7b = normalize(document.getElementById('q7b').value);
+            const q7c = normalize(document.getElementById('q7c').value);
+            const feedback = document.getElementById('feedback7');
+            
+            const aCorrect = q7a === '1/2' || q7a === '0.5';
+            const bCorrect = q7b === '1/3';
+            const cCorrect = q7c === '1/5';
+            
+            if (aCorrect && bCorrect && cCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Excellent! You found the pattern.';
+                document.getElementById('q7a').className = 'correct';
+                document.getElementById('q7b').className = 'correct';
+                document.getElementById('q7c').className = 'correct';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Hint: What is the reciprocal of each base?';
+                document.getElementById('q7a').className = aCorrect ? 'correct' : 'incorrect';
+                document.getElementById('q7b').className = bCorrect ? 'correct' : 'incorrect';
+                document.getElementById('q7c').className = cCorrect ? 'correct' : 'incorrect';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 8
+        function checkQ8() {
+            const q8a = normalize(document.getElementById('q8a').value);
+            const feedback = document.getElementById('feedback8');
+            
+            if (q8a === '1/m') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Perfect! Vertical reflection of logarithms changes the base to 1/m.';
+                document.getElementById('q8a').className = 'correct';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Look at your pattern from question 7.';
+                document.getElementById('q8a').className = 'incorrect';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 9
+        function checkQ9() {
+            const selected = document.querySelector('input[name="q9"]:checked');
+            const feedback = document.getElementById('feedback9');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'vertical') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! The negative flips the graph over the x-axis (vertical reflection).';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Look at which axis the graph flips across.';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 10
+        function checkQ10() {
+            const selected = document.querySelector('input[name="q10"]:checked');
+            const feedback = document.getElementById('feedback10');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'no') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! The negative stays outside. Unlike m^(−x), you cannot rewrite −m^x as a different base.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Try to find a base that would work. Can you?';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 11
+        function checkQ11() {
+            const selected = document.querySelector('input[name="q11"]:checked');
+            const feedback = document.getElementById('feedback11');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'horizontal') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! Replacing x with −x creates a horizontal reflection (over the y-axis).';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Think about what happens when you replace x with −x.';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 12
+        function checkQ12() {
+            const selected = document.querySelector('input[name="q12"]:checked');
+            const feedback = document.getElementById('feedback12');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'left') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! The graph appears on the left side.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Try graphing it in Desmos and see what happens.';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 13
+        function checkQ13() {
+            const selected = document.querySelector('input[name="q13"]:checked');
+            const feedback = document.getElementById('feedback13');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'domain') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Exactly! Logarithms need positive inputs, so −x must be positive, which means x must be negative.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Think about the domain requirement for logarithms.';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 14
+        function checkQ14() {
+            const selected = document.querySelector('input[name="q14"]:checked');
+            const feedback = document.getElementById('feedback14');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'no') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! Unlike −log₂(x) = log₁/₂(x), you cannot rewrite log₂(−x) as a simple base change.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Try to find a base that would work. The problem is the −x inside the logarithm.';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Check Notebook 1C Table
+        function checkNotebook1C() {
+            const expH = document.getElementById('notebook1c-exp-h').value;
+            const expV = document.getElementById('notebook1c-exp-v').value;
+            const logH = document.getElementById('notebook1c-log-h').value;
+            const logV = document.getElementById('notebook1c-log-v').value;
+            const feedback = document.getElementById('feedback-notebook1c');
+            
+            const allCorrect = expH === 'correct' && expV === 'correct' && logH === 'correct' && logV === 'correct';
+            
+            if (allCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Perfect! All entries are correct. Copy this table into your notebook now.';
+                document.getElementById('notebook1c-exp-h').className = 'correct';
+                document.getElementById('notebook1c-exp-v').className = 'correct';
+                document.getElementById('notebook1c-log-h').className = 'correct';
+                document.getElementById('notebook1c-log-v').className = 'correct';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Some entries are incorrect. Review your discoveries from investigations 1A-1C.';
+                document.getElementById('notebook1c-exp-h').className = (expH === 'correct') ? 'correct' : 'incorrect';
+                document.getElementById('notebook1c-exp-v').className = (expV === 'correct') ? 'correct' : 'incorrect';
+                document.getElementById('notebook1c-log-h').className = (logH === 'correct') ? 'correct' : 'incorrect';
+                document.getElementById('notebook1c-log-v').className = (logV === 'correct') ? 'correct' : 'incorrect';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 15
+        function checkQ15() {
+            const selected = document.querySelector('input[name="q15"]:checked');
+            const feedback = document.getElementById('feedback15');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'inverse') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Excellent! They are inverse functions, which explains why horizontal reflections in exponentials correspond to vertical reflections in logarithms.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Look at how the two functions are positioned relative to the line y=x.';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 16
+        function checkQ16() {
+            const selected = document.querySelector('input[name="q16"]:checked');
+            const feedback = document.getElementById('feedback16');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'swap') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! Reflecting across y=x swaps coordinates. For example, (2,4) becomes (4,2).';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Try plotting a point and reflecting it across the line y=x.';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 17
+        function checkQ17() {
+            const selected = document.querySelector('input[name="q17"]:checked');
+            const feedback = document.getElementById('feedback17');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'inverse') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Excellent! Because inverse functions swap x and y, horizontal transformations in one function become vertical transformations in its inverse.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Think about what happens when you swap x and y coordinates (from question 16).';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 18
+        function checkQ18() {
+            const q16a = document.getElementById('q16a').value;
+            const q16b = document.getElementById('q16b').value;
+            const q16c = document.getElementById('q16c').value;
+            const q16d = document.getElementById('q16d').value;
+            const q16e = document.getElementById('q16e').value;
+            const feedback = document.getElementById('feedback16');
+            
+            const allCorrect = q16a === 'vertical-stretch' && 
+                             q16b === 'vertical-stretch' && 
+                             q16c === 'vertical-stretch' && 
+                             q16d === 'vertical-stretch' && 
+                             q16e === 'vertical-stretch';
+            
+            if (allCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Excellent! All functions experience a vertical stretch by 3.';
+                document.getElementById('q16a').className = 'correct';
+                document.getElementById('q16b').className = 'correct';
+                document.getElementById('q16c').className = 'correct';
+                document.getElementById('q16d').className = 'correct';
+                document.getElementById('q16e').className = 'correct';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Hint: Multiplying by 3 affects the y-values. What does that mean?';
+                document.getElementById('q16a').className = (q16a === 'vertical-stretch') ? 'correct' : 'incorrect';
+                document.getElementById('q16b').className = (q16b === 'vertical-stretch') ? 'correct' : 'incorrect';
+                document.getElementById('q16c').className = (q16c === 'vertical-stretch') ? 'correct' : 'incorrect';
+                document.getElementById('q16d').className = (q16d === 'vertical-stretch') ? 'correct' : 'incorrect';
+                document.getElementById('q16e').className = (q16e === 'vertical-stretch') ? 'correct' : 'incorrect';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 17
+        function checkQ17() {
+            const selected = document.querySelector('input[name="q17"]:checked');
+            const feedback = document.getElementById('feedback17');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'same') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! Vertical stretches work the same across all function types.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Look at your table - did they all behave the same way?';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 18
+        function checkQ18() {
+            const q18a = document.getElementById('q18a').value;
+            const q18b = document.getElementById('q18b').value;
+            const q18c = document.getElementById('q18c').value;
+            const q18d = document.getElementById('q18d').value;
+            const q18e = document.getElementById('q18e').value;
+            const feedback = document.getElementById('feedback18');
+            
+            const allCorrect = q18a === 'vertical-stretch' && 
+                             q18b === 'vertical-stretch' && 
+                             q18c === 'vertical-stretch' && 
+                             q18d === 'vertical-stretch' && 
+                             q18e === 'vertical-stretch';
+            
+            if (allCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Excellent! All functions experience a vertical stretch by 3.';
+                document.getElementById('q18a').className = 'correct';
+                document.getElementById('q18b').className = 'correct';
+                document.getElementById('q18c').className = 'correct';
+                document.getElementById('q18d').className = 'correct';
+                document.getElementById('q18e').className = 'correct';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Hint: Multiplying by 3 affects the y-values. What does that mean?';
+                document.getElementById('q18a').className = (q18a === 'vertical-stretch') ? 'correct' : 'incorrect';
+                document.getElementById('q18b').className = (q18b === 'vertical-stretch') ? 'correct' : 'incorrect';
+                document.getElementById('q18c').className = (q18c === 'vertical-stretch') ? 'correct' : 'incorrect';
+                document.getElementById('q18d').className = (q18d === 'vertical-stretch') ? 'correct' : 'incorrect';
+                document.getElementById('q18e').className = (q18e === 'vertical-stretch') ? 'correct' : 'incorrect';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 19
+        function checkQ19() {
+            const selected = document.querySelector('input[name="q19"]:checked');
+            const feedback = document.getElementById('feedback19');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'same') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! Vertical stretches work the same across all function types.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Look at your table - did they all behave the same way?';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 20
+        function checkQ20() {
+            const q20a = normalize(document.getElementById('q20a').value);
+            const selected = document.querySelector('input[name="q20"]:checked');
+            const q20b = normalize(document.getElementById('q20b').value);
+            const feedback = document.getElementById('feedback20');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please complete all parts.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (q20a === '4' && selected.value === 'vertical' && q20b === '4') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Excellent! (2x)² = 4x², which is a vertical stretch by 4.';
+                document.getElementById('q20a').className = 'correct';
+                document.getElementById('q20b').className = 'correct';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Hint: (2x)² = 2²·x² = ?';
+                document.getElementById('q20a').className = (q20a === '4') ? 'correct' : 'incorrect';
+                document.getElementById('q20b').className = (q20b === '4') ? 'correct' : 'incorrect';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 21
+        function checkQ21() {
+            const q21a = normalize(document.getElementById('q21a').value);
+            const feedback = document.getElementById('feedback21');
+            
+            if (q21a === '8') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Perfect! 2³ˣ = (2³)ˣ = 8ˣ';
+                document.getElementById('q21a').className = 'correct';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Hint: What is 2³?';
+                document.getElementById('q21a').className = 'incorrect';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 22
+        function checkQ22() {
+            const selected = document.querySelector('input[name="q22"]:checked');
+            const feedback = document.getElementById('feedback22');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'yes') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! They are the same graph.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Graph them both and see if they overlap.';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 23
+        function checkQ23() {
+            const q23a = normalize(document.getElementById('q23a').value);
+            const q23b = normalize(document.getElementById('q23b').value);
+            const feedback = document.getElementById('feedback23');
+            
+            if (q23a === 'base' && q23b === '8') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Excellent! It changed the base from 2 to 8.';
+                document.getElementById('q23a').className = 'correct';
+                document.getElementById('q23b').className = 'correct';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Hint: Look at your simplification in question 21.';
+                document.getElementById('q23a').className = (q23a === 'base') ? 'correct' : 'incorrect';
+                document.getElementById('q23b').className = (q23b === '8') ? 'correct' : 'incorrect';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 24
+        function checkQ24() {
+            const q24a = normalize(document.getElementById('q24a').value);
+            const feedback = document.getElementById('feedback24');
+            
+            if (q24a === 'b') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Perfect! Replacing x with bx changes the base to m^b.';
+                document.getElementById('q24a').className = 'correct';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Hint: In the example, we replaced x with 3x, and the base became 2³.';
+                document.getElementById('q24a').className = 'incorrect';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 26
+        function checkQ26() {
+            const q26a = normalize(document.getElementById('q26a').value);
+            const feedback = document.getElementById('feedback26');
+            
+            if (q26a === '1.58' || q26a === '1.59') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! log₂(3) ≈ 1.58 or 1.59';
+                document.getElementById('q26a').className = 'correct';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Type log₂(3) in Desmos and round to 2 decimal places.';
+                document.getElementById('q26a').className = 'incorrect';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 27
+        function checkQ27() {
+            const q27a = normalize(document.getElementById('q27a').value);
+            const selected = document.querySelector('input[name="q27"]:checked');
+            const feedback = document.getElementById('feedback27');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please complete all parts.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            const aCorrect = q27a === '1.58' || q27a === '1.59' || q27a === 'log₂(3)' || q27a === 'log2(3)';
+            
+            if (aCorrect && selected.value === 'vertical') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Excellent! It causes a vertical shift.';
+                document.getElementById('q27a').className = 'correct';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Hint: Adding a constant to a function shifts it which direction?';
+                document.getElementById('q27a').className = aCorrect ? 'correct' : 'incorrect';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 28
+        function checkQ28() {
+            const selected = document.querySelector('input[name="q28"]:checked');
+            const feedback = document.getElementById('feedback28');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'yes') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! They overlap perfectly.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Graph them both carefully and check again.';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 29
+        function checkQ29() {
+            const q29a = normalize(document.getElementById('q29a').value);
+            const feedback = document.getElementById('feedback29');
+            
+            if (q29a === 'shift') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Perfect! It causes a vertical shift.';
+                document.getElementById('q29a').className = 'correct';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Look back at question 27.';
+                document.getElementById('q29a').className = 'incorrect';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 30
+        function checkQ30() {
+            const q30a = document.getElementById('q30a').value;
+            const q30b = document.getElementById('q30b').value;
+            const q30c = document.getElementById('q30c').value;
+            const q30d = document.getElementById('q30d').value;
+            const q30e = document.getElementById('q30e').value;
+            const feedback = document.getElementById('feedback30');
+            
+            const allCorrect = q30a === 'vertical-b' && 
+                             q30b === 'vertical-b' && 
+                             q30c === 'vertical-b2' && 
+                             q30d === 'base-mb' && 
+                             q30e === 'shift-logb';
+            
+            if (allCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Excellent! You\'ve summarized all the patterns correctly!';
+                document.getElementById('q30a').className = 'correct';
+                document.getElementById('q30b').className = 'correct';
+                document.getElementById('q30c').className = 'correct';
+                document.getElementById('q30d').className = 'correct';
+                document.getElementById('q30e').className = 'correct';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Review your discoveries from the previous sections.';
+                document.getElementById('q30a').className = (q30a === 'vertical-b') ? 'correct' : 'incorrect';
+                document.getElementById('q30b').className = (q30b === 'vertical-b') ? 'correct' : 'incorrect';
+                document.getElementById('q30c').className = (q30c === 'vertical-b2') ? 'correct' : 'incorrect';
+                document.getElementById('q30d').className = (q30d === 'base-mb') ? 'correct' : 'incorrect';
+                document.getElementById('q30e').className = (q30e === 'shift-logb') ? 'correct' : 'incorrect';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 31
+        function checkQ31() {
+            const selected = document.querySelector('input[name="q31"]:checked');
+            const feedback = document.getElementById('feedback31');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'vertical') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! Vertical stretches work the same across all functions.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Think about which transformation behaved the same for all function types.';
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        // Question 32
+        function checkQ32() {
+            const selected = document.querySelector('input[name="q32"]:checked');
+            const feedback = document.getElementById('feedback32');
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Please select an answer.';
+                feedback.classList.remove('hidden');
+                return;
+            }
+            
+            if (selected.value === 'horizontal') {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! Horizontal stretches work differently for different function types.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Think about which transformation behaved differently for different function types.';
+            }
+            feedback.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
